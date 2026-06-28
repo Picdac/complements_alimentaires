@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="text-center my-6">
+    <h2 class="text-2xl font-bold text-emerald-800">Votre Guide des Nutriments et Vitamines</h2>
+    <p class="text-stone-500 text-sm mt-1">Explorez les fiches détaillées pour optimiser votre santé.</p>
+</div>
+
+<section class="bg-white rounded-lg shadow p-6 my-8 border-l-4 border-emerald-500">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div>
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded">LE FOCUS DU MOIS</span>
+            <h3 class="text-3xl font-extrabold text-stone-900 mt-2">{{ complement_du_mois['nom'] }}</h3>
+            <p class="text-stone-600 mt-3">{{ complement_du_mois['bienfaits'] }}</p>
+            <p class="text-sm text-stone-500 mt-2"><strong>Sources naturelles :</strong> {{ complement_du_mois['sources'] }}</p>
+            <a href="/complement/{{ complement_du_mois['id'] }}" class="inline-block mt-4 text-emerald-600 font-semibold hover:underline">Consulter la fiche complète &rarr;</a>
+        </div>
+        <div class="w-full aspect-video rounded-lg overflow-hidden shadow">
+            <iframe class="w-full h-full" src="{{ complement_du_mois['video'] }}" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+<h3 class="text-xl font-bold text-stone-800 mb-4">Tous les compléments référencés :</h3>
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for comp in complets %}
+    <article class="bg-white border border-stone-200 rounded-lg p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">{{ comp['categorie'] }}</span>
+            <h4 class="text-xl font-bold text-stone-900 mt-1">{{ comp['nom'] }}</h4>
+            <p class="text-stone-600 text-sm mt-2 line-clamp-3">{{ comp['bienfaits'] }}</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-stone-100">
+            <a href="/complement/{{ comp['id'] }}" class="text-emerald-700 font-medium text-sm hover:text-emerald-500">Voir les propriétés &rarr;</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+
+{% endblock %}

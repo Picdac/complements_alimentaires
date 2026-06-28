@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriGuide - Compléments Alimentaires</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col">
+    
+    <header class="bg-emerald-700 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-6 text-center">
+            <h1 class="text-4xl font-black tracking-wide">NutriGuide</h1>
+            <p class="text-emerald-100 text-sm mt-1">Tout savoir sur les compléments alimentaires</p>
+        </div>
+        <nav class="bg-emerald-800">
+            <ul class="max-w-4xl mx-auto flex justify-center p-3 font-medium">
+                <li><a href="/" class="hover:text-emerald-300 transition">Accueil / Catalogue</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-stone-800 text-stone-400 text-center py-4 text-sm mt-12">
+        <p>Copyright © 2026 - Guide Nutrition & Bien-être</p>
+    </footer>
+</body>
+</html>
