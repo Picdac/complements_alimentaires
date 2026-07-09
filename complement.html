@@ -1,28 +1,75 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<div class="bg-white rounded-xl shadow-sm p-8 max-w-3xl mx-auto my-6">
-    <a href="/" class="text-sm text-emerald-600 hover:underline">&larr; Retour au catalogue</a>
+<div class="max-w-4xl mx-auto">
+    <nav class="text-xs font-medium text-slate-400 mb-6 flex items-center space-x-2">
+        <a href="/" class="hover:text-emerald-700">Accueil</a>
+        <span>/</span>
+        <span class="text-slate-600">{{ complement['categorie'] }}</span>
+        <span>/</span>
+        <span class="text-slate-900 font-semibold">{{ complement['nom'] }}</span>
+    </nav>
     
-    <div class="mt-4">
-        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded">{{ complement['categorie'] }}</span>
-        <h1 class="text-4xl font-extrabold text-stone-900 mt-2">{{ complement['nom'] }}</h1>
-    </div>
-
-    <div class="mt-6 space-y-6">
-        <div>
-            <h3 class="text-lg font-bold text-stone-800">Propriétés et Bienfaits :</h3>
-            <p class="text-stone-600 text-lg mt-1 leading-relaxed">{{ complement['bienfaits'] }}</p>
+    <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        
+        <div class="bg-slate-50 border border-slate-100 rounded-xl p-8 flex justify-center items-center h-80 overflow-hidden">
+            <img src="{{ complement['image'] }}" alt="{{ complement['nom'] }}" class="h-full object-contain mix-blend-multiply">
         </div>
 
-        <div class="bg-stone-50 p-4 rounded-lg border border-stone-200">
-            <h3 class="text-md font-bold text-stone-800">Où le trouver dans l'alimentation naturelle ?</h3>
-            <p class="text-stone-600 mt-1">{{ complement['sources'] }}</p>
+        <div class="flex flex-col justify-between h-full py-2">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">
+                    {{ complement['categorie'] }}
+                </span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
+                    {{ complement['nom'] }}
+                </h1>
+                
+                <div class="flex items-center space-x-1 mt-2 mb-4">
+                    <span class="text-amber-400 text-sm">★★★★★</span>
+                    <span class="text-slate-500 text-xs font-semibold">Qualité Contrôlée en Laboratoire</span>
+                </div>
+
+                <div class="space-y-4 my-4">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Actions & Bienfaits :</h3>
+                        <p class="text-slate-600 text-sm mt-1 leading-relaxed">
+                            {{ complement['bienfaits'] }}
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-100 p-3.5 rounded-xl">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Sources & Ingrédients :</h3>
+                        <p class="text-slate-600 text-xs mt-1">
+                            {{ complement['sources'] }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-4 flex items-center justify-between gap-4">
+                <div>
+                    <span class="text-2xl font-black text-slate-900">19,90 €</span>
+                    <span class="text-[10px] text-emerald-600 font-medium block">✓ En stock - Expédié sous 24h</span>
+                </div>
+                <button onclick="alert('Simulation d\'ajout au panier')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold py-3 px-6 rounded-xl transition shadow">
+                    Ajouter au panier
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="mt-8 aspect-video w-full rounded-lg overflow-hidden shadow">
-        <iframe class="w-full h-full" src="{{ complement['video'] }}" frameborder="0" allowfullscreen></iframe>
+    <div class="mt-12 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 mb-4 text-center">🎥 L'avis de notre expert Naturopathe en vidéo</h3>
+        <div class="w-full max-w-2xl mx-auto aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200 shadow-inner">
+            <iframe 
+                class="w-full h-full" 
+                src="{{ complement['video'] }}" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
     </div>
 </div>
 
